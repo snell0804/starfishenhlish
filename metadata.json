@@ -1,0 +1,6 @@
+{
+  "name": "小學英文單字學習站",
+  "description": "現代化跨裝置國小英文單字學習與雲端題庫平台，支援電腦、平板與手機，提供語音朗讀、單字測驗卷、造句練習與試算表同步。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

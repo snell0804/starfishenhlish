@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>國小英文單字學習站 - 網路雲端題庫版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Comic+Neue:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-light: #EEF2FF;
+      --accent: #F59E0B;
+      --accent-light: #FEF3C7;
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --dark: #1E293B;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-500: #64748B;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.06);
+
+      --font-en-word: 52px;
+      --font-zh-word: 30px;
+      --font-sentence-en: 28px;
+      --font-sentence-zh: 24px;
+
+      --page-width: 794px;
+      --page-ratio: 210 / 297;
+      --page-padding-x: 4.8%;
+      --page-padding-top: 5.5%;
+      --column-gap: 2.2%;
+      --row-gap: 7px;
+      --card-height: 52px;
+      --card-radius: 5px;
+      --section-gap: 16px;
+      --title-gap: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', system-ui, sans-serif;
+      background: #F8FAFC;
+      color: var(--dark);
+      line-height: 1.5;
+      padding-bottom: 10px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--site-max-width, 98%);
+      margin: 0 auto;
+      padding: 0 20px;
+      transition: max-width 0.25s ease;
+    }
+
+    .device-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--gray-100);
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--gray-200);
+      gap: 2px;
+    }
+    .device-btn {
+      border: none;
+      background: transparent;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--gray-500);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .device-btn:hover { color: var(--dark); }
+    .device-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      font-weight: 700;
+    }
+
+    header.top {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 40px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      background: linear-gradient(135deg, #6366F1, #4F46E5);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Fredoka', cursive;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(99,102,241,0.25);
+    }
+    .brand-text b {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      display: block;
+      color: var(--dark);
+      letter-spacing: 0;
+    }
+    .brand-text span {
+      font-size: 11px;
+      color: var(--gray-500);
+      font-family: 'Fredoka', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .search-box {
+      position: relative;
+      width: 200px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 3px 8px 3px 26px;
+      border-radius: 6px;
+      border: 1px solid var(--gray-200);
+      background: var(--gray-50);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+    }
+    .search-box svg {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-500);
+      width: 13px;
+      height: 13px;
+    }
+    .device-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-500);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .device-btn:hover { color: var(--dark); }
+    .device-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      font-weight: 700;
+    }
+
+    header.top {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #6366F1, #4F46E5);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Fredoka', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(99,102,241,0.35);
+    }
+    .brand-text b {
+      font-size: 18px;
+      display: block;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+    .brand-text span {
+      font-size: 11px;
+      color: var(--gray-500);
+      font-family: 'Fredoka', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-box {
+      position: relative;
+      width: 220px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border-radius: 99px;
+      border: 1px solid var(--gray-200);
+      background: var(--gray-50);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-500);
+      width: 15px;
+      height: 15px;
+    }
+
+    .control-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 6px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid #C7D2FE;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    /* 橫向單排年級膠囊按鈕：與「年級單字庫選擇」完全相同的 12px 粗體、3px 上下內距與 6px 圓角 */
+    .btn-group {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .btn-group::-webkit-scrollbar {
+      display: none;
+    }
+    .btn-chip {
+      border: 1px solid #C7D2FE;
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-chip:hover {
+      background: #E0E7FF;
+      border-color: #818CF8;
+    }
+    .btn-chip.active {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 1px 3px rgba(79, 70, 229, 0.3);
+    }
+    .btn-chip.active .filter-count {
+      color: #FFFFFF !important;
+      opacity: 0.95;
+    }
+
+    /* 四大功能分頁標籤：完全比照「年級單字庫選擇」12px 粗體、3px 上下內距與 6px 圓角 */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--gray-200);
+      margin-top: 4px;
+      padding-bottom: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: var(--primary-light);
+      border: 1px solid #C7D2FE;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--primary);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tab-btn:hover {
+      background: #E0E7FF;
+      border-color: #818CF8;
+      color: #312E81;
+    }
+    .tab-btn.active {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 1px 3px rgba(79, 70, 229, 0.3);
+    }
+    .tab-btn.active span {
+      color: #FFFFFF !important;
+    }
+    .tab-btn.active::after {
+      display: none;
+    }
+
+    .action-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 0 4px;
+    }
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #CBD5E1;
+      transition: .3s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    .tag-filter-btn {
+      padding: 5px 12px;
+      border: 1px solid var(--gray-200);
+      background: #fff;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .tag-filter-btn.active-error {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #991B1B;
+      font-weight: 700;
+    }
+    .tag-filter-btn.active-star {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: #92400E;
+      font-weight: 700;
+    }
+
+    .jump-to-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gray-100);
+      padding: 3px 6px;
+      border-radius: 20px;
+      border: 1px solid var(--gray-200);
+    }
+    .jump-to-box span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .jump-to-input {
+      width: 52px;
+      padding: 3px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'IBM Plex Mono', monospace;
+      text-align: center;
+      background: #fff;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .jump-to-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+    .jump-to-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .jump-to-btn:hover { background: #4338CA; }
+
+    @keyframes jumpHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); transform: scale(1.02); }
+      50% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); transform: scale(1.02); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); transform: scale(1); }
+    }
+    .jump-highlight-active {
+      animation: jumpHighlight 1.2s ease-out;
+      border-color: var(--primary) !important;
+      background-color: #EEF2FF !important;
+    }
+
+    .word-grid-overview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .word-card-overview {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      min-height: 170px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .word-card-overview:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .word-card-overview.is-error {
+      border-color: #F87171;
+      background: #FFFBFB;
+    }
+    .word-card-overview.is-hard {
+      border-color: #FBBF24;
+      background: #FFFDF7;
+    }
+    
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+    .word-index {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--gray-500);
+      background: var(--gray-100);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      color: #94A3B8;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #94A3B8;
+      fill: none;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover { background: var(--gray-100); }
+    .icon-btn:hover svg { stroke: #64748B; }
+
+    .icon-btn.btn-mark-text {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 30px;
+      padding: 4px 9px;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: #64748B;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: none;
+    }
+    .icon-btn.btn-mark-text:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+    .icon-btn.btn-mark-text .mark-symbol {
+      font-size: 14px;
+      line-height: 1;
+    }
+    .icon-btn.btn-error.on {
+      color: #DC2626;
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+    .icon-btn.btn-error.on:hover {
+      background: #FEE2E2;
+    }
+    .icon-btn.btn-star.on {
+      color: #D97706;
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+    .icon-btn.btn-star.on:hover {
+      background: #FEF3C7;
+    }
+    .btn-speak-sentence.btn-sentence-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 30px;
+      padding: 4px 9px;
+      border: 1px solid #C7D2FE;
+      border-radius: 9px;
+      background: #EEF2FF;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: none;
+    }
+    .btn-speak-sentence.btn-sentence-top:hover {
+      background: #E0E7FF;
+      border-color: #A5B4FC;
+    }
+
+    .word-english-box {
+      margin: 2px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+    .word-main-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .word-en {
+      font-family: 'Comic Neue', 'Fredoka', cursive;
+      font-size: var(--font-en-word) !important;
+      font-weight: 700;
+      color: #1E1B4B;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+    .word-en.hidden-word {
+      filter: blur(8px);
+      background: #CBD5E1;
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 0 6px;
+    }
+    .word-en.hidden-word:hover { filter: blur(2px); }
+    
+    .sentence-blank-token {
+      display: inline-block;
+      min-width: 50px;
+      padding: 0 4px;
+      font-weight: 700;
+      color: #4F46E5;
+      border-bottom: 2px solid #818CF8;
+    }
+    .sentence-blank-token.hidden-word {
+      filter: blur(6px);
+      background: #CBD5E1;
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .sentence-blank-token.hidden-word:hover { filter: blur(1.5px); }
+
+    .word-pos {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      font-style: italic;
+      color: #4338CA;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 3px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .word-zh-inline {
+      font-size: var(--font-zh-word) !important;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+    .word-sentence-box {
+      background: var(--gray-50);
+      border-left: 3px solid #818CF8;
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sentence-en {
+      color: #0F172A;
+      font-family: 'Comic Neue', sans-serif;
+      font-size: var(--font-sentence-en) !important;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .sentence-zh {
+      color: var(--gray-500);
+      font-size: var(--font-sentence-zh) !important;
+    }
+    .btn-speak {
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 26px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+    .btn-speak:hover { transform: scale(1.15); }
+    .btn-speak-sentence {
+      font-size: 18px;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-speak-sentence:hover { background: #E0E7FF; }
+
+    .sheet-controls {
+      background: #fff;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .worksheet-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .page {
+      width: min(100%, var(--page-width));
+      aspect-ratio: var(--page-ratio);
+      box-sizing: border-box;
+      margin: 0 auto;
+      padding: var(--page-padding-top) var(--page-padding-x);
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      font-size: 11px;
+      color: #18315e;
+      font-weight: 700;
+      border-bottom: 2px solid #18315e;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--column-gap);
+      row-gap: var(--row-gap);
+    }
+
+    .word-card {
+      height: var(--card-height);
+      box-sizing: border-box;
+      background: #f1f7fc;
+      border-left: 3.5px solid #20b5ed;
+      border-radius: var(--card-radius);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      overflow: hidden;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .word-card-top-cell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 2px 7px;
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 11px;
+      color: #334155;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      gap: 4px;
+    }
+    .word-card-top-cell .cell-no {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: #0284c7;
+      font-weight: 700;
+    }
+    .word-card-top-cell .cell-pos {
+      font-size: 9px;
+      color: #4f46e5;
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .word-card-bottom-cell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 2px 7px;
+      background: #ffffff;
+    }
+    .word-card-bottom-cell .word-answer-text {
+      font-family: 'Comic Neue', 'Fredoka', cursive;
+      font-size: 12px;
+      font-weight: 700;
+      color: #18315e;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .word-card-bottom-cell .word-answer-blank {
+      width: 100%;
+      height: 14px;
+      border-bottom: 1.5px solid #64748b;
+      margin-bottom: 2px;
+    }
+
+    .page-footer {
+      position: absolute;
+      bottom: 2.1%;
+      left: var(--page-padding-x);
+      right: var(--page-padding-x);
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: #7184a2;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #4338CA; }
+    .btn-outline { background: #fff; border: 1px solid var(--gray-200); color: var(--dark); }
+    .btn-outline:hover { background: var(--gray-50); }
+    .btn-download { background: #059669; color: #fff; }
+    .btn-download:hover { background: #047857; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .settings-modal-card {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+    }
+    .modal-head {
+      background: linear-gradient(to right, #1E1B4B, #312E81);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head h3 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 11px; color: #A5B4FC; }
+    .modal-close-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .modal-close-btn:hover { background: rgba(255,255,255,0.3); }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .setting-item-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .setting-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .setting-row-top b { font-size: 13px; color: #1E293B; }
+    .setting-row-top span { font-size: 11px; color: var(--gray-500); }
+    .setting-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .setting-num-input {
+      width: 56px;
+      padding: 3px 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: right;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      outline: none;
+    }
+    .setting-range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .modal-foot {
+      padding: 12px 20px;
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .db-modal-card {
+      background: #fff;
+      border-radius: 18px;
+      width: 96vw;
+      max-width: 1360px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+    }
+    .db-subtabs {
+      display: flex;
+      gap: 6px;
+      background: #EEF2FF;
+      padding: 8px 20px 0;
+      border-bottom: 1px solid #C7D2FE;
+    }
+    .db-subtab-btn {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: rgba(255,255,255,0.5);
+      padding: 8px 18px;
+      border-radius: 10px 10px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4338CA;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .db-subtab-btn.active {
+      background: #fff;
+      color: #1E1B4B;
+      border-color: #C7D2FE;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.03);
+    }
+    .sheet-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .sheet-grade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sheet-pill {
+      border: 1px solid #E2E8F0;
+      background: #F1F5F9;
+      color: #475569;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sheet-pill:hover {
+      background: #E2E8F0;
+      color: #1E293B;
+    }
+    .sheet-pill.active {
+      background: #059669;
+      color: #fff;
+      border-color: #047857;
+      font-weight: 700;
+    }
+    .sheet-search-wrap {
+      position: relative;
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .sheet-search-wrap input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .sheet-search-wrap input:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    .sheet-table-container {
+      flex: 1;
+      overflow: auto;
+      background: #fff;
+    }
+    
+    .sheet-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sheet-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      transition: all 0.15s ease;
+    }
+    .sheet-quick-btn:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+    .sheet-quick-btn.btn-primary-action {
+      background: #059669;
+      color: #FFFFFF;
+      border-color: #047857;
+    }
+    .sheet-quick-btn.btn-primary-action:hover {
+      background: #047857;
+    }
+    .sheet-quick-btn.btn-cloud-sync {
+      background: #4F46E5;
+      color: #FFFFFF;
+      border-color: #4338CA;
+    }
+    .sheet-quick-btn.btn-cloud-sync:hover {
+      background: #4338CA;
+    }
+
+    table.google-sheet-table td.editable-cell {
+      cursor: text;
+      outline: none;
+      transition: background-color 0.15s, box-shadow 0.15s;
+    }
+    table.google-sheet-table td.editable-cell:hover {
+      background-color: #F8FAFC;
+      box-shadow: inset 0 0 0 1px #94A3B8;
+    }
+    table.google-sheet-table td.editable-cell:focus {
+      background-color: #FFFFFF;
+      box-shadow: inset 0 0 0 2px #2563EB !important;
+      z-index: 5;
+    }
+    table.google-sheet-table td.editable-cell.cell-selected {
+      background: #DBEAFE !important;
+      box-shadow: inset 0 0 0 1px #60A5FA !important;
+    }
+    table.google-sheet-table td.editable-cell.cell-selection-edge-top { border-top: 2px solid #2563EB !important; }
+    table.google-sheet-table td.editable-cell.cell-selection-edge-bottom { border-bottom: 2px solid #2563EB !important; }
+    table.google-sheet-table td.editable-cell.cell-selection-edge-left { border-left: 2px solid #2563EB !important; }
+    table.google-sheet-table td.editable-cell.cell-selection-edge-right { border-right: 2px solid #2563EB !important; }
+    .row-delete-btn {
+      color: #94A3B8;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+    .row-delete-btn:hover {
+      color: #DC2626;
+      background: #FEE2E2;
+    }
+
+    table.google-sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      table-layout: fixed;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+    }
+    table.google-sheet-table thead th {
+      position: sticky;
+      top: 0;
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 2px solid #94A3B8;
+      border-right: 1px solid #CBD5E1;
+      user-select: none;
+      cursor: pointer;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    table.google-sheet-table thead th:hover {
+      background: #E2E8F0;
+    }
+    table.google-sheet-table tbody tr {
+      border-bottom: 1px solid #E2E8F0;
+      height: 38px;
+      transition: background 0.1s;
+    }
+    table.google-sheet-table tbody tr:hover {
+      background: #F0FDF4;
+    }
+    table.google-sheet-table tbody tr.empty-grid-row:hover {
+      background: #F8FAFC;
+    }
+    table.google-sheet-table td {
+      padding: 6px 10px;
+      border-right: 1px solid #E2E8F0;
+      border-bottom: 1px solid #E2E8F0;
+      color: #334155;
+      vertical-align: middle;
+      word-break: break-word;
+      height: 38px;
+      box-sizing: border-box;
+    }
+    table.google-sheet-table td.col-idx {
+      text-align: center;
+      color: #64748B;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      background: #F8FAFC;
+      border-right: 1px solid #CBD5E1;
+      user-select: none;
+    }
+    table.google-sheet-table td.col-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #475569;
+    }
+    table.google-sheet-table td.col-en {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #047857;
+      cursor: text;
+    }
+    table.google-sheet-table td.col-en:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header, header.top, .control-bar, .action-panel, .tab-bar, .sheet-controls, .card-actions, .btn, .btn-speak, .btn-speak-sentence, .search-box, .device-switcher, .modal-backdrop, #settings-modal, .filter-group, .btn-group { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+      .wrap { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      #mainContent { padding: 0 !important; margin: 0 !important; }
+      .worksheet-grid { gap: 0 !important; display: block !important; margin: 0 !important; padding: 0 !important; }
+      .page { width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; page-break-after: always !important; break-after: page !important; margin: 0 !important; }
+      .word-grid-overview { grid-template-columns: repeat(2, 1fr) !important; }
+      .word-card-overview { border: 1px solid #94A3B8 !important; page-break-inside: avoid; box-shadow: none !important; }
+    }
+
+    @media (max-width: 768px) {
+      .search-box { width: 140px; }
+      .word-grid-overview { grid-template-columns: 1fr; }
+      .word-card-overview { min-height: auto; }
+    }
+  
+    .top-inner { height: 40px; gap: 10px; }
+    .brand { gap: 8px; flex: 0 0 auto; }
+    .brand-logo { width: 24px; height: 24px; min-width: 24px; border-radius: 6px; font-size: 13px; box-shadow: 0 2px 4px rgba(99,102,241,0.22); }
+    .brand-text span { display: none; }
+    .brand-text b { font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+    .device-switcher { padding: 2px; border-radius: 6px; flex: 0 0 auto; }
+    .device-btn { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.4; }
+    .top-tools { gap: 6px; flex: 0 1 auto; }
+    .top-tools .btn { padding: 3px 8px !important; border-radius: 6px !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1.4 !important; white-space: nowrap; }
+    .search-box { width: clamp(140px, 16vw, 200px); }
+
+    .control-bar { position: sticky; top: 41px; z-index: 40; padding: 6px 0; }
+    .action-panel { padding: 6px 0 1px; gap: 6px; }
+    .action-panel .toggle-wrap { font-size: 13px; }
+    .action-panel > div { gap: 8px !important; }
+
+    .word-page-shell {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 42px;
+      align-items: center;
+      gap: 8px;
+      height: calc(100dvh - 176px);
+      min-height: 440px;
+      max-height: none;
+      margin-top: 8px;
+    }
+    :fullscreen .word-page-shell,
+    :-webkit-full-screen .word-page-shell {
+      height: calc(100dvh - 160px);
+    }
+    :fullscreen .word-page-shell,
+    :-webkit-full-screen .word-page-shell {
+      height: calc(100dvh - 175px);
+    }
+    .word-grid-overview {
+      height: 100%;
+      min-height: 0;
+      margin-top: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      overflow: hidden;
+    }
+    .word-card-overview {
+      min-height: 0;
+      height: 100%;
+      overflow: auto;
+      padding: 12px 15px;
+    }
+    .word-card-overview:hover { transform: none; }
+    .word-page-arrow {
+      width: 40px;
+      height: 64px;
+      border: 1px solid #C7D2FE;
+      border-radius: 12px;
+      background: #EEF2FF;
+      color: #4F46E5;
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15,23,42,.08);
+      user-select: none;
+    }
+    .word-page-arrow:hover:not(:disabled) { background: #E0E7FF; border-color: #818CF8; }
+    .word-page-arrow:disabled { opacity: .28; cursor: not-allowed; box-shadow: none; }
+    .word-page-status { min-height: 20px; margin-top: 4px; text-align: center; color: #64748B; font-size: 11px; line-height: 1.4; }
+    @media (max-width: 768px) {
+      .word-page-shell { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 4px; height: auto; min-height: 0; }
+      .word-grid-overview { grid-template-columns: 1fr; grid-template-rows: none; height: auto; overflow: visible; }
+      .word-card-overview { min-height: 170px; height: auto; }
+      .word-page-arrow { width: 30px; height: 54px; font-size: 30px; position: sticky; top: 45vh; }
+    }
+
+    /* 手機橫向模式專屬優化 (完全不影響平板與電腦模式) */
+    html[data-device-mode="mobile"] body {
+      padding-bottom: 8px;
+    }
+    html[data-device-mode="mobile"] .wrap {
+      padding: 0 12px;
+    }
+    html[data-device-mode="mobile"] .top-inner {
+      height: 38px;
+      gap: 6px;
+    }
+    html[data-device-mode="mobile"] .search-box {
+      width: 135px;
+    }
+    html[data-device-mode="mobile"] .control-bar {
+      top: 39px;
+      padding: 4px 0;
+    }
+    html[data-device-mode="mobile"] .filter-group {
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    html[data-device-mode="mobile"] .tab-bar {
+      margin-top: 2px;
+      padding-bottom: 4px;
+      gap: 4px;
+    }
+    html[data-device-mode="mobile"] .action-panel {
+      padding: 4px 0 0;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    html[data-device-mode="mobile"] .action-panel > div {
+      gap: 6px !important;
+      flex-shrink: 0;
+    }
+    html[data-device-mode="mobile"] .toggle-wrap {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    html[data-device-mode="mobile"] .switch {
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    html[data-device-mode="mobile"] .slider:before {
+      height: 14px;
+      width: 14px;
+    }
+    html[data-device-mode="mobile"] input:checked + .slider:before {
+      transform: translateX(16px);
+    }
+    html[data-device-mode="mobile"] .jump-to-box {
+      padding: 2px 5px;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    html[data-device-mode="mobile"] .jump-to-box span {
+      white-space: nowrap;
+      font-size: 11px;
+    }
+    html[data-device-mode="mobile"] .jump-to-input {
+      width: 44px;
+      padding: 2px 4px;
+      font-size: 12px;
+    }
+    html[data-device-mode="mobile"] .tag-filter-btn {
+      padding: 3px 8px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    html[data-device-mode="mobile"] .word-page-shell {
+      grid-template-columns: 32px minmax(0, 1fr) 32px;
+      gap: 6px;
+      height: calc(100dvh - 156px);
+      min-height: 260px;
+      margin-top: 6px;
+    }
+    html[data-device-mode="mobile"] .word-page-arrow {
+      width: 32px;
+      height: 52px;
+      font-size: 28px;
+    }
+    html[data-device-mode="mobile"] .word-grid-overview {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    html[data-device-mode="mobile"] .word-card-overview {
+      padding: 8px 10px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    html[data-device-mode="mobile"] .card-top {
+      margin-bottom: 2px;
+    }
+    html[data-device-mode="mobile"] .icon-btn.btn-mark-text,
+    html[data-device-mode="mobile"] .btn-speak-sentence.btn-sentence-top {
+      min-height: 22px;
+      padding: 2px 6px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    html[data-device-mode="mobile"] .word-english-box {
+      margin: 1px 0 4px;
+    }
+    html[data-device-mode="mobile"] .word-main-info {
+      gap: 6px 8px;
+    }
+    html[data-device-mode="mobile"] .word-en {
+      font-size: 28px !important;
+    }
+    html[data-device-mode="mobile"] .word-pos {
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    html[data-device-mode="mobile"] .btn-speak {
+      font-size: 18px;
+    }
+    html[data-device-mode="mobile"] .word-zh-inline {
+      font-size: 18px !important;
+    }
+    html[data-device-mode="mobile"] .word-sentence-box {
+      padding: 4px 8px;
+      gap: 1px;
+    }
+    html[data-device-mode="mobile"] .sentence-en {
+      font-size: 15px !important;
+      line-height: 1.25;
+    }
+    html[data-device-mode="mobile"] .sentence-zh {
+      font-size: 13px !important;
+      line-height: 1.25;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <div class="top-inner">
+        <!-- 品牌標題與專屬說明文字 -->
+        <div class="brand" onclick="app.setGradeTerm('all', 'all')">
+          <div class="brand-logo">En</div>
+          <div class="brand-text">
+            <b>小學英文單字學習站</b>
+            <span>📁 年級單字庫選擇</span>
+          </div>
+        </div>
+
+        <div class="device-switcher" id="deviceSwitcher">
+          <button type="button" class="device-btn" onclick="app.setDeviceMode('mobile')">📱 手機橫向</button>
+          <button type="button" class="device-btn" onclick="app.setDeviceMode('tablet')">📟 平板</button>
+          <button type="button" class="device-btn active" onclick="app.setDeviceMode('pc')">💻 電腦</button>
+          <button type="button" class="device-btn" id="btnFullscreen" onclick="app.toggleFullScreen()">⛶ 全螢幕</button>
+        </div>
+        
+        <div class="top-tools">
+          <div class="search-box">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input type="search" id="searchInput" placeholder="搜尋單字或中文..." oninput="app.handleSearch(this.value)">
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="app.openDataCenterModalProtected()" style="color:var(--primary); background:var(--primary-light); border-color:#C7D2FE;">📦 雲端題庫與下載中心</button>
+          <button class="btn btn-outline btn-sm" onclick="app.openSettingsModal()">⚙️ 字體大小設定</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="control-bar">
+    <div class="wrap">
+      <div class="filter-group">
+        <span class="filter-label">📁 年級單字庫選擇</span>
+        <!-- 橫向一排膠囊按鈕列：僅「全部」顯示單字總數，其餘學期隱藏數字節省空間 -->
+        <div class="btn-group" id="gradeTermFilter">
+          <button class="btn-chip active" data-grade="all" data-term="all" onclick="app.setGradeTerm('all', 'all')">全部 <span class="filter-count" id="cnt-all">(0)</span></button>
+          <button class="btn-chip" data-grade="G1" data-term="S1" onclick="app.setGradeTerm('G1', 'S1')">一上</button>
+          <button class="btn-chip" data-grade="G1" data-term="S2" onclick="app.setGradeTerm('G1', 'S2')">一下</button>
+          <button class="btn-chip" data-grade="G2" data-term="S1" onclick="app.setGradeTerm('G2', 'S1')">二上</button>
+          <button class="btn-chip" data-grade="G2" data-term="S2" onclick="app.setGradeTerm('G2', 'S2')">二下</button>
+          <button class="btn-chip" data-grade="G3" data-term="S1" onclick="app.setGradeTerm('G3', 'S1')">三上</button>
+          <button class="btn-chip" data-grade="G3" data-term="S2" onclick="app.setGradeTerm('G3', 'S2')">三下</button>
+          <button class="btn-chip" data-grade="G4" data-term="S1" onclick="app.setGradeTerm('G4', 'S1')">四上</button>
+          <button class="btn-chip" data-grade="G4" data-term="S2" onclick="app.setGradeTerm('G4', 'S2')">四下</button>
+          <button class="btn-chip" data-grade="G5" data-term="S1" onclick="app.setGradeTerm('G5', 'S1')">五上</button>
+          <button class="btn-chip" data-grade="G5" data-term="S2" onclick="app.setGradeTerm('G5', 'S2')">五下</button>
+          <button class="btn-chip" data-grade="G6" data-term="S1" onclick="app.setGradeTerm('G6', 'S1')">六上</button>
+          <button class="btn-chip" data-grade="G6" data-term="S2" onclick="app.setGradeTerm('G6', 'S2')">六下</button>
+          <button class="btn-chip" data-grade="Cambridge1" data-term="all" onclick="app.setGradeTerm('Cambridge1', 'all')">劍橋一</button>
+          <button class="btn-chip" data-grade="Cambridge2" data-term="all" onclick="app.setGradeTerm('Cambridge2', 'all')">劍橋二</button>
+          <button class="btn-chip" data-grade="custom" data-term="all" onclick="app.setGradeTerm('custom', 'all')">⭐ 自編生字</button>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tab-overview" onclick="app.switchTab('overview')">📖 生字總覽</button>
+        <button class="tab-btn" id="tab-worksheet" onclick="app.switchTab('worksheet')">📝 單字練習卷 (PDF 4欄排版)</button>
+        <button class="tab-btn" id="tab-sentences" onclick="app.switchTab('sentences')">✍️ 造句練習卷</button>
+        <button class="tab-btn" id="tab-custom" onclick="app.switchTab('custom')">✏️ 自編生字庫 (<span id="customCount">0</span>)</button>
+      </div>
+
+      <div class="action-panel">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <label class="toggle-wrap" title="關閉時將單字模糊隱藏">
+            <div class="switch">
+              <input type="checkbox" id="showEnglishToggle" checked onchange="app.toggleShowEnglish(this.checked)">
+              <span class="slider"></span>
+            </div>
+            <span>顯示英文單字</span>
+          </label>
+          <span style="font-size:12px; color:var(--gray-500);">💡 點擊喇叭聽單字，左右鍵可切換單字卡頁面</span>
+
+          <div class="jump-to-box" title="輸入數字編號快速滾動">
+            <span># 跳至</span>
+            <input type="number" id="quickJumpInput" class="jump-to-input" min="1" placeholder="編號" onkeydown="if(event.key==='Enter') app.jumpToWord()">
+            <button type="button" class="jump-to-btn" onclick="app.jumpToWord()">GO</button>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="tag-filter-btn" id="filterErrorBtn" onclick="app.toggleFilter('error')">❌ 僅看錯字 (<span id="errorBadgeCount">0</span>)</button>
+          <button class="tag-filter-btn" id="filterStarBtn" onclick="app.toggleFilter('hard')">⭐ 僅難字 (<span id="hardBadgeCount">0</span>)</button>
+          <button class="btn btn-outline btn-sm" onclick="app.clearAllMarkers()">清空標記</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap" id="mainContent">
+    <section id="view-overview">
+      <div class="word-page-shell">
+        <button type="button" class="word-page-arrow word-page-prev" id="wordPagePrev" onclick="app.changeOverviewPage(-1)" aria-label="上一頁單字" title="上一頁">‹</button>
+        <div class="word-grid-overview" id="wordGrid"></div>
+        <button type="button" class="word-page-arrow word-page-next" id="wordPageNext" onclick="app.changeOverviewPage(1)" aria-label="下一頁單字" title="下一頁">›</button>
+      </div>
+      <div class="word-page-status" id="wordPageStatus" aria-live="polite"></div>
+    </section>
+
+    <section id="view-worksheet" style="display: none;">
+      <div class="sheet-controls">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <h3 style="font-size:16px;">單字練習卷 (A4 四欄主題格式)</h3>
+          <p style="font-size:13px; color:var(--gray-500);">可自訂列印的單字編號範圍，自動依 A4 標準格式分頁。</p>
+        </div>
+        
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnSheetToggleEn" onclick="app.toggleSheetFormat()">
+            👁️ 模式：填空測驗 (英文留白)
+          </button>
+
+          <div class="jump-to-box" title="輸入範圍如 1~60">
+            <span>範圍：</span>
+            <input type="text" id="sheetRangeStart" class="jump-to-input" style="width:42px;" value="1" placeholder="起">
+            <span style="color:#64748B;">~</span>
+            <input type="text" id="sheetRangeEnd" class="jump-to-input" style="width:42px;" value="60" placeholder="迄">
+            <button type="button" class="jump-to-btn" onclick="app.applySheetRange()">確定</button>
+          </div>
+
+          <button class="btn btn-primary" onclick="window.print()">🖨️ 列印 / 輸出 PDF</button>
+        </div>
+      </div>
+
+      <div class="worksheet-grid" id="worksheetGrid"></div>
+    </section>
+
+    <section id="view-sentences" style="display: none;">
+      <div class="sheet-controls">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <h3 style="font-size:16px;">造句仿寫練習卷 (看中文填寫英文造句)</h3>
+          <p style="font-size:13px; color:var(--gray-500);">可自訂練習的題號範圍，並切換隱藏或顯示英文參考解答與語音速度。</p>
+        </div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px;">
+          <!-- 語音倍速切換按鈕組 -->
+          <div class="jump-to-box" id="speechRateGroup" title="選擇語音播放速度">
+            <span>🔊 語速：</span>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px; border-radius:10px; font-size:12px;" data-rate="1.0" onclick="app.setSpeechRate(1.0)">1.0x</button>
+            <button type="button" class="btn btn-primary btn-sm" style="padding:2px 8px; border-radius:10px; font-size:12px;" data-rate="0.8" onclick="app.setSpeechRate(0.8)">0.8x</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px; border-radius:10px; font-size:12px;" data-rate="0.5" onclick="app.setSpeechRate(0.5)">0.5x</button>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="btnSentenceMode" onclick="app.toggleSentenceAnswerMode()">
+            👁️ 模式：中文提示填空 (隱藏英文解答)
+          </button>
+
+          <div class="jump-to-box" title="輸入範圍如 1~30">
+            <span>範圍：</span>
+            <input type="text" id="sentenceRangeStart" class="jump-to-input" style="width:42px;" value="1" placeholder="起">
+            <span style="color:#64748B;">~</span>
+            <input type="text" id="sentenceRangeEnd" class="jump-to-input" style="width:42px;" value="30" placeholder="迄">
+            <button type="button" class="jump-to-btn" onclick="app.applySentenceRange()">確定</button>
+          </div>
+
+          <button class="btn btn-primary" onclick="window.print()">🖨️ 列印造句練習卷 (A4)</button>
+        </div>
+      </div>
+
+      <div id="sentenceGrid" style="display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px;"></div>
+    </section>
+
+    <section id="view-custom" style="display: none;">
+      <div class="custom-form-card" style="background:#fff; padding:20px; border-radius:var(--radius); border:1px solid var(--gray-200);">
+        <h3 style="margin-bottom:6px; font-size:16px;">➕ 新增自編單字 / 錯題字補強</h3>
+        <p style="font-size:13px; color:var(--gray-500); margin-bottom:14px;">您可以自行輸入學校或安親班指派的單字與例句。</p>
+        
+        <form id="customWordForm" onsubmit="app.addCustomWord(event)">
+          <div style="display:grid; grid-template-columns: 2fr 1fr 2fr 4fr auto; gap:10px; align-items:center;">
+            <input type="text" id="cEn" class="jump-to-input" style="width:100%; text-align:left; padding:8px;" placeholder="英文單字" required>
+            <select id="cPos" class="jump-to-input" style="width:100%;">
+              <option value="n.">n. 名詞</option>
+              <option value="v.">v. 動詞</option>
+              <option value="adj.">adj. 形容詞</option>
+              <option value="adv.">adv. 副詞</option>
+              <option value="phrase">phrase 片語</option>
+            </select>
+            <input type="text" id="cZh" class="jump-to-input" style="width:100%; text-align:left; padding:8px;" placeholder="中文解釋" required>
+            <input type="text" id="cSent" class="jump-to-input" style="width:100%; text-align:left; padding:8px;" placeholder="英文例句" required>
+            <button type="submit" class="btn btn-primary">加入字庫</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="action-panel" style="margin-top:20px;">
+        <h4 style="font-size:15px;">我的自編單字清單</h4>
+        <button class="btn btn-outline btn-sm" onclick="app.clearCustomWords()">清空所有自編單字</button>
+      </div>
+      <div class="word-grid-overview" id="customWordGrid"></div>
+    </section>
+  </main>
+
+  <!-- 雲端題庫與下載中心 彈出視窗 -->
+  <div id="data-center-modal" class="modal-backdrop hidden" onclick="if(event.target===this) app.closeDataCenterModal()">
+    <div class="db-modal-card">
+      <div class="modal-head" style="background: linear-gradient(to right, #065F46, #059669);">
+        <div>
+          <h3>📦 雲端題庫與下載中心 (Firebase & Google 試算表同步)</h3>
+          <p>每次啟動網頁自動比對題庫，支援一鍵從雲端同步、匯入 CSV 或在試算表檢視中直接編輯</p>
+        </div>
+        <button class="modal-close-btn" onclick="app.closeDataCenterModal()">✕</button>
+      </div>
+
+      <div class="db-subtabs">
+        <button type="button" class="db-subtab-btn active" id="subtab-sheet" onclick="app.switchDbModalTab('sheet')">📋 題庫列表一覽</button>
+        <button type="button" class="db-subtab-btn" id="subtab-sync" onclick="app.switchDbModalTab('sync')">☁️ 雲端下載與同步設定</button>
+      </div>
+
+      <div id="db-view-sheet" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="sheet-toolbar">
+          <div class="sheet-grade-pills" id="sheetGradePills">
+            <button type="button" class="sheet-pill active" onclick="app.setSheetGradeFilter('ALL')">全部</button>
+            <button type="button" class="sheet-pill" onclick="app.setSheetGradeFilter('G1')">G1</button>
+            <button type="button" class="sheet-pill" onclick="app.setSheetGradeFilter('G2')">G2</button>
+            <button type="button" class="sheet-pill" onclick="app.setSheetGradeFilter('G3')">G3</button>
+            <button type="button" class="sheet-pill" onclick="app.setSheetGradeFilter('G4')">G4</button>
+            <button type="button" class="sheet-pill" onclick="app.setSheetGradeFilter('G5')">G5</button>
+            <button type="button" class="sheet-pill" onclick="app.setSheetGradeFilter('G6')">G6</button>
+            <button type="button" class="sheet-pill" onclick="app.setSheetGradeFilter('Cambridge')">劍橋</button>
+          </div>
+
+          <div class="sheet-action-btns">
+            <button type="button" class="sheet-quick-btn btn-primary-action" onclick="app.addNewSheetRow()">➕ 新增一列</button>
+            <button type="button" class="sheet-quick-btn" onclick="app.openPasteSheetModal()">📋 貼上試算表文字</button>
+            <button type="button" class="sheet-quick-btn" onclick="app.copyWordsForGoogleSheets()">📋 複製資料 (貼上試算表)</button>
+            <button type="button" class="sheet-quick-btn" onclick="app.exportWordsToFile()">📥 匯出檔案</button>
+            <button type="button" class="sheet-quick-btn" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD;" onclick="app.downloadStandaloneHtml()">💾 生成離線獨立版 HTML</button>
+            <button type="button" class="sheet-quick-btn btn-cloud-sync" onclick="app.pushWordsToGasProtected()">☁️ 寫回雲端</button>
+            <button type="button" class="sheet-quick-btn" onclick="app.checkAndDownloadCloudVocabulary()">🔄 重新載入</button>
+            <button type="button" class="sheet-quick-btn" style="color:#B91C1C; border-color:#FCA5A5; background:#FEF2F2;" onclick="app.clearAllSheetDataProtected()">🗑️ 清空資料</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:12px; color:#64748B;">共 <b id="sheetRowCount" style="color:#059669;">0</b> 筆</span>
+            <div class="sheet-search-wrap">
+              <input type="search" id="sheetSearchInput" placeholder="搜尋單字、中文..." oninput="app.handleSheetSearch(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 6px 20px; background: #F1F5F9; border-bottom: 1px solid #E2E8F0; font-size: 12px; color: #475569; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+          <span>💡 提示：滑鼠按住拖拉可像 Excel 圈選多格；<b>Ctrl + C</b> 複製選取範圍，點擊儲存格可直接編輯，並支援 <b>Ctrl + V</b> 匯入試算表資料。</span>
+          <span style="color:#059669; font-weight:600;" id="sheetSaveStatus">✓ 已自動儲存至本地快取</span>
+        </div>
+
+        <div class="sheet-table-container">
+          <table class="google-sheet-table" id="interactiveSheetTable">
+            <thead>
+              <tr>
+                <th style="width: 44px; text-align:center;">#</th>
+                <th style="width: 90px;">A 編號 (id)</th>
+                <th style="width: 70px;">B 年級</th>
+                <th style="width: 70px;">C 學期</th>
+                <th style="width: 80px;">D 類別</th>
+                <th style="width: 120px;">E 英文單字</th>
+                <th style="width: 60px;">F 詞性</th>
+                <th style="width: 120px;">G 中文釋義</th>
+                <th style="width: 30%;">H 英文例句 (可點聽語音)</th>
+                <th style="width: 25%;">I 例句中文</th>
+                <th style="width: 50px; text-align:center;">刪除</th>
+              </tr>
+            </thead>
+            <tbody id="sheetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="db-view-sync" class="modal-body" style="display:none; gap: 16px; flex:1;">
+        <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div style="font-size: 14px; font-weight: 700; color: #065F46;">🌐 雲端連線狀態：<span id="syncStatusText" style="color:#059669;">已連線至本地快取與雲端同步機制</span></div>
+            <div style="font-size: 12px; color: #047857; margin-top:2px;" id="syncTimeText">下次啟動網頁時若有雲端更新將自動下載</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="app.forceCheckCloudUpdates()">🔄 強制檢查雲端更新</button>
+            <button class="btn btn-outline btn-sm" onclick="app.clearLocalCache()">🗑️ 清除本地快取</button>
+          </div>
+        </div>
+
+        <div class="setting-item-box" style="border: 2px solid #6366F1; background: #EEF2FF;">
+          <b style="font-size: 14px; color: #312E81; margin-bottom: 4px;">🚀 推薦方案：Google Apps Script 雲端雙向同步 (讀取 + 寫入)</b>
+          <p style="font-size: 12px; color: #4338CA; margin-bottom: 8px;">連接 Google 試算表 Web App，自動即時取得試算表單字，亦可將自編單字回傳儲存。</p>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom: 8px;">
+            <input type="text" id="gasApiUrl" class="jump-to-input" style="width:100%; text-align:left; padding:8px;" value="https://script.google.com/macros/s/AKfycbztbBdO3CRhsL66LaPr75ZSnYAefzTBnnkesPDc3TFCEsCSlKR5JYseVsTKyPC5YekM/exec" placeholder="https://script.google.com/macros/s/.../exec">
+            <button class="btn btn-primary btn-sm" onclick="app.saveGasUrlAndFetch()" style="white-space:nowrap;">儲存並拉取題庫</button>
+          </div>
+          <div style="display:flex; gap:8px; justify-content: flex-end; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" onclick="app.downloadStandaloneHtml()" style="color:#1D4ED8; border-color:#93C5FD; background:#EFF6FF; font-weight:700;">💾 生成離線獨立版 HTML (內含全部題庫・免連網)</button>
+            <button class="btn btn-outline btn-sm" onclick="app.pushWordsToGasProtected()" style="color:#4338CA; border-color:#818CF8; font-weight:700;">☁️ 寫回雲端 (同步寫回 Google 試算表)</button>
+          </div>
+        </div>
+
+        <div class="setting-item-box">
+          <b style="font-size: 14px; color: #1E293B; margin-bottom: 4px;">📊 機制二：Google 試算表 CSV 下載同步 (支援自動 CORS 代理)</b>
+          <p style="font-size: 12px; color: var(--gray-500); margin-bottom: 8px;">貼上 Google 試算表發布成 CSV 的公開網址，系統會自動透過代理下載最新字庫。</p>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" id="googleSheetCsvUrl" class="jump-to-input" style="width:100%; text-align:left; padding:6px;" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
+            <button class="btn btn-primary btn-sm" onclick="app.syncFromGoogleSheet()" style="white-space:nowrap;">下載 CSV</button>
+          </div>
+        </div>
+
+        <div class="setting-item-box">
+          <b style="font-size: 14px; color: #1E293B; margin-bottom: 4px;">📝 替代方案：直接貼上 CSV 文本</b>
+          <p style="font-size: 12px; color: var(--gray-500); margin-bottom: 8px;">若直接下載受阻，可在 Google 試算表複製欄位或貼上 CSV 文字直接匯入。</p>
+          <textarea id="csvTextarea" rows="4" style="width:100%; border:1px solid #CBD5E1; border-radius:8px; padding:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; outline:none; resize:vertical;" placeholder="id,grade,term,category,en,pos,zh,sentence,sentenceZh"></textarea>
+          <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+            <button class="btn btn-primary btn-sm" onclick="app.syncFromCsvTextarea()">解析並匯入 CSV 文本</button>
+          </div>
+        </div>
+
+        <div id="dataCenterMsg" style="display:none; padding:10px 14px; border-radius:8px; font-size:12px; font-weight:600;"></div>
+      </div>
+
+      <div class="modal-foot" style="justify-content: space-between;">
+        <span style="font-size:12px; color:#64748B;">💡 提示：本機已啟用自動快取。</span>
+        <button class="btn btn-outline btn-sm" onclick="app.closeDataCenterModal()">關閉視窗</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal-backdrop hidden" onclick="if(event.target===this) app.closeSettingsModal()">
+    <div class="settings-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>⚙️ 字體大小設定 (PX)</h3>
+          <p>即時調整生字與例句字級</p>
+        </div>
+        <button class="modal-close-btn" onclick="app.closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-item-box">
+          <div class="setting-row-top">
+            <div><b>1. 英文生字主標題</b><span>預設 52px</span></div>
+            <div class="setting-inputs"><input type="number" id="num-font-en" min="16" max="72" class="setting-num-input"><span>PX</span></div>
+          </div>
+          <input type="range" id="range-font-en" min="16" max="72" class="setting-range-input">
+        </div>
+
+        <div class="setting-item-box">
+          <div class="setting-row-top">
+            <div><b>2. 中文解釋</b><span>預設 30px</span></div>
+            <div class="setting-inputs"><input type="number" id="num-font-zh" min="12" max="48" class="setting-num-input"><span>PX</span></div>
+          </div>
+          <input type="range" id="range-font-zh" min="12" max="48" class="setting-range-input">
+        </div>
+
+        <div class="setting-item-box">
+          <div class="setting-row-top">
+            <div><b>3. 例句英文</b><span>預設 28px</span></div>
+            <div class="setting-inputs"><input type="number" id="num-font-sent-en" min="14" max="42" class="setting-num-input"><span>PX</span></div>
+          </div>
+          <input type="range" id="range-font-sent-en" min="14" max="42" class="setting-range-input">
+        </div>
+
+        <div class="setting-item-box">
+          <div class="setting-row-top">
+            <div><b>4. 例句中文</b><span>預設 24px</span></div>
+            <div class="setting-inputs"><input type="number" id="num-font-sent-zh" min="12" max="36" class="setting-num-input"><span>PX</span></div>
+          </div>
+          <input type="range" id="range-font-sent-zh" min="12" max="36" class="setting-range-input">
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-outline btn-sm" onclick="app.resetFontSettings()">恢復標準字體</button>
+        <button class="btn btn-primary btn-sm" onclick="app.closeSettingsModal()">完成關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_START_WORDS = [
+      { id: "G4S1_1", grade: "G4", term: "S1", category: "四上", en: "apple", pos: "n.", zh: "蘋果", sentence: "The red apple is sweet and juicy.", sentenceZh: "紅蘋果又甜又多汁。" },
+      { id: "G4S1_2", grade: "G4", term: "S1", category: "四上", en: "school", pos: "n.", zh: "學校", sentence: "We go to school together every morning.", sentenceZh: "我們每天早上去學校。" },
+      { id: "G4S1_3", grade: "G4", term: "S1", category: "四上", en: "friend", pos: "n.", zh: "朋友", sentence: "A good friend shares toys with you.", sentenceZh: "好朋友會跟你分享玩具。" },
+      { id: "G4S1_4", grade: "G4", term: "S1", category: "四上", en: "happy", pos: "adj.", zh: "快樂的", sentence: "We are happy to learn English today.", sentenceZh: "我們今天很高興能學英文。" },
+      { id: "Cambridge1_1", grade: "Cambridge1", term: "all", category: "劍橋一", en: "banana", pos: "n.", zh: "香蕉", sentence: "Monkeys like to eat yellow bananas.", sentenceZh: "猴子喜歡吃黃香蕉。" },
+      { id: "Cambridge2_1", grade: "Cambridge2", term: "all", category: "劍橋二", en: "elephant", pos: "n.", zh: "大象", sentence: "An elephant has a very long nose.", sentenceZh: "大象有長長的鼻子。" }
+    ];
+
+    /* EMBEDDED_VOCAB_DATA_START */
+    const EMBEDDED_VOCAB_DATA = null;
+    /* EMBEDDED_VOCAB_DATA_END */
+
+    class WordApp {
+      constructor() {
+        this.currentGrade = 'all';
+        this.currentTerm = 'all';
+        this.currentTab = 'overview';
+        this.searchKeyword = '';
+        this.showEnglish = true;
+        this.filterErrorOnly = false;
+        this.filterHardOnly = false;
+        this.sentenceWriteFull = true;
+        this.sentenceShowAnswer = false; // 預設造句練習卷隱藏答案（供學生填寫）
+        this.sentenceStartNum = 1;
+        this.sentenceEndNum = 30;
+        this.speechRate = 0.8; // 預設語音播放倍速 (0.8x 較清晰適中)
+        this.deviceMode = 'pc';
+        this.overviewPage = 0;
+        this.sheetStartNum = 1;
+        this.sheetEndNum = 60;
+        this.sheetBlankMode = true;
+
+        this.dbModalTab = 'sheet';
+        this.sheetGradeFilter = 'ALL';
+        this.sheetSearchQuery = '';
+        this.sheetSortField = 'index';
+        this.sheetSortAsc = true;
+        this.sheetCellSelection = null;
+        this.sheetSelecting = false;
+
+        this.defaultFonts = { enWord: 52, zhWord: 30, sentenceEn: 28, sentenceZh: 24 };
+        this.fontSettings = { ...this.defaultFonts };
+
+        this.errorIds = new Set();
+        this.hardIds = new Set();
+        this.customWords = [];
+        this.cloudWords = [];
+        this.gasApiUrl = localStorage.getItem('en_gas_api_url') || 'https://script.google.com/macros/s/AKfycbztbBdO3CRhsL66LaPr75ZSnYAefzTBnnkesPDc3TFCEsCSlKR5JYseVsTKyPC5YekM/exec';
+
+        this.initFirebase();
+        this.loadStorage();
+        this.checkAndDownloadCloudVocabulary();
+        this.loadFontSettings();
+        this.initFontEvents();
+        this.initDeviceMode();
+        this.initFullscreenListener();
+      }
+
+      async initFirebase() {
+        try {
+          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            this.app = initializeApp(firebaseConfig);
+            this.db = getFirestore(this.app);
+            this.auth = getAuth(this.app);
+            await signInAnonymously(this.auth);
+          }
+        } catch (e) {
+          console.warn("Firebase init skipped:", e);
+        }
+      }
+
+      loadStorage() {
+        try {
+          const errs = localStorage.getItem('en_error_words');
+          if (errs) this.errorIds = new Set(JSON.parse(errs).map(String));
+          const hards = localStorage.getItem('en_hard_words');
+          if (hards) this.hardIds = new Set(JSON.parse(hards).map(String));
+          const cust = localStorage.getItem('en_custom_words');
+          if (cust) this.customWords = JSON.parse(cust);
+          
+          const cached = localStorage.getItem('en_cloud_vocab_cache');
+          if (Array.isArray(EMBEDDED_VOCAB_DATA) && EMBEDDED_VOCAB_DATA.length > 0) {
+            this.cloudWords = EMBEDDED_VOCAB_DATA;
+            localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(EMBEDDED_VOCAB_DATA));
+          } else if (cached) {
+            this.cloudWords = JSON.parse(cached);
+          } else {
+            this.cloudWords = DEFAULT_START_WORDS;
+            localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(DEFAULT_START_WORDS));
+          }
+        } catch (e) {
+          this.cloudWords = Array.isArray(EMBEDDED_VOCAB_DATA) ? EMBEDDED_VOCAB_DATA : DEFAULT_START_WORDS;
+        }
+        this.updateBadgeCounts();
+        this.render();
+      }
+
+      saveGasUrlAndFetch() {
+        const urlInput = document.getElementById('gasApiUrl')?.value.trim();
+        if (!urlInput) {
+          this.showFeedback('⚠️ 請輸入有效的 Apps Script 網址 (/exec)', false);
+          return;
+        }
+        const cleanUrl = urlInput.replace(/\/dev(\?.*)?$/, '/exec');
+        this.gasApiUrl = cleanUrl;
+        localStorage.setItem('en_gas_api_url', cleanUrl);
+        const inputEl = document.getElementById('gasApiUrl');
+        if (inputEl) inputEl.value = cleanUrl;
+        this.checkAndDownloadCloudVocabulary();
+      }
+
+      async checkAndDownloadCloudVocabulary() {
+        const statusText = document.getElementById('syncStatusText');
+        const syncTimeText = document.getElementById('syncTimeText');
+        if (statusText) statusText.textContent = '正在連線比對 Google 試算表題庫...';
+
+        const gasInput = document.getElementById('gasApiUrl');
+        if (gasInput && this.gasApiUrl) gasInput.value = this.gasApiUrl;
+
+        try {
+          let fetchedWords = [];
+
+          if (this.gasApiUrl && this.gasApiUrl.includes('/exec')) {
+            const res = await fetch(this.gasApiUrl, { method: 'GET' });
+            const json = await res.json();
+            if (json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+              fetchedWords = json.data;
+            }
+          }
+
+          if (fetchedWords.length === 0 && this.db && typeof __app_id !== 'undefined') {
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            const q = collection(this.db, 'artifacts', appId, 'public', 'data', 'vocabulary');
+            const snapshot = await getDocs(q);
+            snapshot.forEach(docSnap => {
+              fetchedWords.push(docSnap.data());
+            });
+          }
+
+          if (fetchedWords.length > 0) {
+            this.cloudWords = fetchedWords;
+            localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(fetchedWords));
+            const syncTime = new Date().toLocaleString();
+            localStorage.setItem('en_last_sync_time', syncTime);
+            if (statusText) statusText.textContent = '✅ 已成功從 Google 試算表同步最新單字庫';
+            if (syncTimeText) syncTimeText.textContent = `最後同步時間：${syncTime}（共 ${fetchedWords.length} 筆）`;
+            this.showFeedback(`🎉 成功同步 ${fetchedWords.length} 筆試算表單字！`);
+          } else {
+            if (statusText) statusText.textContent = '✅ 使用本地快取題庫（未取得雲端更新）';
+            if (syncTimeText) syncTimeText.textContent = `本地快取筆數：${this.cloudWords.length} 筆`;
+          }
+        } catch (err) {
+          console.error(err);
+          if (statusText) statusText.textContent = '⚠️ 雲端連線失敗，已自動載入本地快取題庫';
+          this.showFeedback(`連線提示：${err.message}（已載入快取）`, false);
+        }
+        this.render();
+      }
+
+      pushWordsToGasProtected() {
+        const pwd = prompt('請輸入管理員密碼以執行「寫回雲端」：');
+        if (pwd === null) return;
+        if (pwd !== 'seastar') {
+          alert('❌ 密碼錯誤，拒絕寫入雲端！');
+          return;
+        }
+        this.pushWordsToGas();
+      }
+
+      async pushWordsToGas() {
+        if (!this.gasApiUrl || !this.gasApiUrl.includes('/exec')) {
+          this.showFeedback('⚠️ 請先輸入並確認結尾為 /exec 的 Apps Script 網址', false);
+          return;
+        }
+
+        const allWords = this.getAllWords();
+        if (allWords.length === 0) {
+          this.showFeedback('⚠️ 目前無任何單字可回傳', false);
+          return;
+        }
+
+        if (!confirm(`確定要將目前的 ${allWords.length} 筆單字覆蓋寫回 Google 試算表嗎？`)) {
+          return;
+        }
+
+        this.showFeedback('⏳ 正在上傳資料至 Google 試算表...', true);
+
+        try {
+          const payload = { words: allWords };
+          const response = await fetch(this.gasApiUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            body: JSON.stringify(payload),
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            }
+          });
+
+          try {
+            const result = await response.json();
+            if (result.status === 'success') {
+              this.showFeedback(`🎉 成功寫入 Google 試算表！共覆蓋更新 ${result.count} 筆單字。`);
+              this.checkAndDownloadCloudVocabulary();
+              return;
+            }
+          } catch (e) {
+            if (response.ok || response.type === 'opaque') {
+              this.showFeedback(`🎉 資料已送出至 Google 試算表！請至試算表確認更新。`);
+              setTimeout(() => this.checkAndDownloadCloudVocabulary(), 1200);
+              return;
+            }
+          }
+
+          this.showFeedback('🎉 成功上傳並通知試算表更新！');
+          setTimeout(() => this.checkAndDownloadCloudVocabulary(), 1500);
+        } catch (err) {
+          console.error(err);
+          this.showFeedback(`❌ 上傳失敗：${err.message}`, false);
+        }
+      }
+
+      async forceCheckCloudUpdates() {
+        const statusText = document.getElementById('syncStatusText');
+        if (statusText) statusText.textContent = '正在強制重新下載雲端單字庫...';
+        await this.checkAndDownloadCloudVocabulary();
+        this.showFeedback('✅ 雲端題庫比對下載完成！');
+      }
+
+      clearAllSheetDataProtected() {
+        const pwd = prompt('請輸入第二層安全密碼以執行「清空資料」：');
+        if (pwd === null) return;
+        if (pwd !== '0000') {
+          alert('❌ 密碼錯誤，已取消清空操作！');
+          return;
+        }
+        this.clearAllSheetData();
+      }
+
+      clearAllSheetData() {
+        const total = this.getAllWords().length;
+        if (!confirm(`確定要清空目前列表中的全部 ${total} 筆資料嗎？\n\n這會清除本機題庫快取與自編資料。`)) return;
+
+        this.cloudWords = [];
+        this.customWords = [];
+        localStorage.setItem('en_cloud_vocab_cache', '[]');
+        localStorage.setItem('en_custom_words', '[]');
+        this.sheetCellSelection = null;
+        this.renderSheetTable();
+        this.render();
+        const statusEl = document.getElementById('sheetSaveStatus');
+        if (statusEl) {
+          statusEl.textContent = '✓ 本機題庫已清空（雲端原始資料未刪除）';
+          statusEl.style.color = '#B91C1C';
+        }
+        this.showFeedback('🗑️ 已清空本機列表資料；雲端 Google 試算表原始資料仍保留。');
+      }
+
+      clearLocalCache() {
+        localStorage.removeItem('en_cloud_vocab_cache');
+        this.cloudWords = DEFAULT_START_WORDS;
+        localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(DEFAULT_START_WORDS));
+        this.render();
+        this.showFeedback('🗑️ 已清除本地快取並重置為預設題庫');
+      }
+
+      async syncFromGoogleSheet() {
+        const urlInput = document.getElementById('googleSheetCsvUrl')?.value.trim();
+        if (!urlInput) {
+          this.showFeedback('⚠️ 請先輸入 Google 試算表發布的 CSV 網址', false);
+          return;
+        }
+        
+        this.showFeedback('🔄 正在透過安全通道下載 CSV 試算表...', true);
+
+        const targetUrl = urlInput.startsWith('http') ? urlInput : `https://${urlInput}`;
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+
+        try {
+          let res = await fetch(proxyUrl);
+          if (!res.ok) res = await fetch(targetUrl);
+          const csvText = await res.text();
+          const parsedWords = this.parseCSVToWords(csvText);
+          if (parsedWords.length > 0) {
+            this.cloudWords = parsedWords;
+            localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(parsedWords));
+            this.render();
+            this.showFeedback(`🎉 成功從 Google 試算表下載 ${parsedWords.length} 個單字！`);
+          } else {
+            this.showFeedback('❌ CSV 格式解析失敗，請確認欄位順序', false);
+          }
+        } catch (e) {
+          this.showFeedback(`❌ 下載失敗：${e.message}`, false);
+        }
+      }
+
+      syncFromCsvTextarea() {
+        const text = document.getElementById('csvTextarea')?.value.trim();
+        if (!text) {
+          this.showFeedback('⚠️ 請先貼上 CSV 文字內容', false);
+          return;
+        }
+        const parsedWords = this.parseCSVToWords(text);
+        if (parsedWords.length > 0) {
+          this.cloudWords = parsedWords;
+          localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(parsedWords));
+          this.render();
+          this.showFeedback(`🎉 成功匯入 ${parsedWords.length} 個單字！`);
+        } else {
+          this.showFeedback('❌ 解析失敗，請確認文字符合 CSV 格式', false);
+        }
+      }
+
+      parseCSVToWords(csv) {
+        const lines = csv.split('\n');
+        const result = [];
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(s => s.replace(/^"|"$/g, '').trim());
+          if (cols.length >= 5) {
+            if (i === 0 && (cols[0].toLowerCase() === 'id' || cols[0].toLowerCase() === 'en')) continue;
+            result.push({
+              id: cols[0] || `item_${i}`,
+              grade: cols[1] || 'G4',
+              term: cols[2] || 'S1',
+              category: cols[3] || '四上',
+              en: cols[4] || cols[0],
+              pos: cols[5] || 'n.',
+              zh: cols[6] || '',
+              sentence: cols[7] || '',
+              sentenceZh: cols[8] || ''
+            });
+          }
+        }
+        return result;
+      }
+
+      openDataCenterModalProtected() {
+        const pwd = prompt('請輸入密碼以進入「雲端題庫與下載中心」：');
+        if (pwd === null) return;
+        if (pwd !== 'seastar') {
+          alert('❌ 密碼錯誤，無法進入管理中心！');
+          return;
+        }
+        this.openDataCenterModal();
+      }
+
+      openDataCenterModal() {
+        document.getElementById('data-center-modal')?.classList.remove('hidden');
+        this.renderSheetTable();
+      }
+
+      closeDataCenterModal() {
+        document.getElementById('data-center-modal')?.classList.add('hidden');
+      }
+
+      switchDbModalTab(tab) {
+        this.dbModalTab = tab;
+        document.getElementById('subtab-sheet')?.classList.toggle('active', tab === 'sheet');
+        document.getElementById('subtab-sync')?.classList.toggle('active', tab === 'sync');
+        document.getElementById('db-view-sheet').style.display = (tab === 'sheet') ? 'flex' : 'none';
+        document.getElementById('db-view-sync').style.display = (tab === 'sync') ? 'flex' : 'none';
+        if (tab === 'sheet') this.renderSheetTable();
+      }
+
+      setSheetGradeFilter(g) {
+        this.sheetGradeFilter = g;
+        document.querySelectorAll('#sheetGradePills .sheet-pill').forEach(btn => {
+          btn.classList.toggle('active', (btn.getAttribute('onclick') || '').includes(`'${g}'`));
+        });
+        this.renderSheetTable();
+      }
+
+      handleSheetSearch(q) {
+        this.sheetSearchQuery = q;
+        this.renderSheetTable();
+      }
+
+      renderSheetTable() {
+        const tbody = document.getElementById('sheetTableBody');
+        if (!tbody) return;
+        
+        let list = this.getAllWords().map((w, idx) => ({ ...w, _globalIdx: idx }));
+
+        if (this.sheetGradeFilter !== 'ALL') {
+          list = list.filter(w => {
+            if (this.sheetGradeFilter === 'Cambridge') return String(w.grade).includes('Cambridge');
+            return String(w.grade).includes(this.sheetGradeFilter);
+          });
+        }
+
+        if (this.sheetSearchQuery.trim()) {
+          const q = this.sheetSearchQuery.toLowerCase().trim();
+          list = list.filter(w => (w.en + w.zh + (w.sentence || '') + (w.sentenceZh || '')).toLowerCase().includes(q));
+        }
+
+        const countEl = document.getElementById('sheetRowCount');
+        if (countEl) countEl.textContent = list.length;
+
+        let rowsHtml = list.map((w, idx) => `
+          <tr data-global-idx="${w._globalIdx}">
+            <td class="col-idx">${idx + 1}</td>
+            <td class="editable-cell col-id" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'id', this.innerText)">${w.id || ''}</td>
+            <td class="editable-cell" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'grade', this.innerText)">${w.grade || 'G1'}</td>
+            <td class="editable-cell" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'term', this.innerText)">${w.term || 'S1'}</td>
+            <td class="editable-cell" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'category', this.innerText)">${w.category || ''}</td>
+            <td class="editable-cell col-en" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'en', this.innerText)">${w.en || ''}</td>
+            <td class="editable-cell" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'pos', this.innerText)">${w.pos || 'n.'}</td>
+            <td class="editable-cell" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'zh', this.innerText)">${w.zh || ''}</td>
+            <td class="editable-cell" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'sentence', this.innerText)">${w.sentence || ''}</td>
+            <td class="editable-cell" contenteditable="true" onblur="app.updateCellData(${w._globalIdx}, 'sentenceZh', this.innerText)">${w.sentenceZh || ''}</td>
+            <td style="text-align:center;">
+              <button type="button" class="row-delete-btn" onclick="app.deleteSheetRow(${w._globalIdx})" title="刪除此列">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+
+        const MIN_DISPLAY_ROWS = 25;
+        const currentCount = list.length;
+        if (currentCount < MIN_DISPLAY_ROWS) {
+          const emptyRowsNeeded = MIN_DISPLAY_ROWS - currentCount;
+          for (let i = 0; i < emptyRowsNeeded; i++) {
+            const rowNumber = currentCount + i + 1;
+            rowsHtml += `
+              <tr class="empty-grid-row" data-empty-row="${rowNumber}">
+                <td class="col-idx">${rowNumber}</td>
+                <td class="editable-cell col-id" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'id')"></td>
+                <td class="editable-cell" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'grade')"></td>
+                <td class="editable-cell" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'term')"></td>
+                <td class="editable-cell" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'category')"></td>
+                <td class="editable-cell col-en" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'en')"></td>
+                <td class="editable-cell" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'pos')"></td>
+                <td class="editable-cell" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'zh')"></td>
+                <td class="editable-cell" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'sentence')"></td>
+                <td class="editable-cell" contenteditable="true" onblur="app.handleEmptyCellBlur(this, 'sentenceZh')"></td>
+                <td style="text-align:center;"></td>
+              </tr>
+            `;
+          }
+        }
+
+        tbody.innerHTML = rowsHtml;
+        this.initTablePasteListener();
+        this.initTableSelection();
+      }
+
+      handleEmptyCellBlur(cellElement, field) {
+        const val = cellElement.innerText.trim();
+        if (!val) return;
+
+        const defaultGrade = (this.sheetGradeFilter && this.sheetGradeFilter !== 'ALL') ? this.sheetGradeFilter : 'G1';
+        let defaultCat = '一上';
+        if (defaultGrade === 'G2') defaultCat = '二上';
+        else if (defaultGrade === 'G3') defaultCat = '三上';
+        else if (defaultGrade === 'G4') defaultCat = '四上';
+        else if (defaultGrade === 'G5') defaultCat = '五上';
+        else if (defaultGrade === 'G6') defaultCat = '六上';
+        else if (defaultGrade.includes('Cambridge')) defaultCat = '劍橋';
+
+        const newId = 'W_' + (this.getAllWords().length + 1);
+        const newWord = {
+          id: newId,
+          grade: defaultGrade,
+          term: 'S1',
+          category: defaultCat,
+          en: '',
+          pos: 'n.',
+          zh: '',
+          sentence: '',
+          sentenceZh: '',
+          [field]: val
+        };
+
+        this.cloudWords.push(newWord);
+        localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(this.cloudWords));
+        
+        const statusEl = document.getElementById('sheetSaveStatus');
+        if (statusEl) {
+          statusEl.textContent = '✓ 新資料已自動寫入快取';
+          statusEl.style.color = '#059669';
+        }
+        
+        this.renderSheetTable();
+        this.render();
+      }
+
+      updateCellData(globalIndex, field, newValue) {
+        const cleanVal = newValue.trim();
+        if (globalIndex < this.cloudWords.length) {
+          this.cloudWords[globalIndex][field] = cleanVal;
+          localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(this.cloudWords));
+        } else {
+          const custIdx = globalIndex - this.cloudWords.length;
+          if (this.customWords[custIdx]) {
+            this.customWords[custIdx][field] = cleanVal;
+            this.saveStorage();
+          }
+        }
+        
+        const statusEl = document.getElementById('sheetSaveStatus');
+        if (statusEl) {
+          statusEl.textContent = '✓ 變更已儲存至本地快取';
+          statusEl.style.color = '#059669';
+        }
+        this.updateBadgeCounts();
+      }
+
+      addNewSheetRow() {
+        const newId = 'W_' + (this.getAllWords().length + 1);
+        const newWord = {
+          id: newId,
+          grade: this.sheetGradeFilter === 'ALL' ? 'G1' : this.sheetGradeFilter,
+          term: 'S1',
+          category: '一上',
+          en: 'new_word',
+          pos: 'n.',
+          zh: '新單字',
+          sentence: '',
+          sentenceZh: ''
+        };
+        this.cloudWords.unshift(newWord);
+        localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(this.cloudWords));
+        this.renderSheetTable();
+        this.render();
+      }
+
+      deleteSheetRow(globalIndex) {
+        if (!confirm('確定要刪除此筆單字嗎？')) return;
+        if (globalIndex < this.cloudWords.length) {
+          this.cloudWords.splice(globalIndex, 1);
+          localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(this.cloudWords));
+        } else {
+          const custIdx = globalIndex - this.cloudWords.length;
+          this.customWords.splice(custIdx, 1);
+          this.saveStorage();
+        }
+        this.renderSheetTable();
+        this.render();
+      }
+
+      initTableSelection() {
+        const table = document.getElementById('interactiveSheetTable');
+        if (!table || table._selectionBound) return;
+        table._selectionBound = true;
+
+        const getCell = (target) => {
+          const cell = target.closest('td.editable-cell');
+          if (!cell || !table.contains(cell)) return null;
+          const row = cell.parentElement;
+          return { cell, row: row.rowIndex - 1, col: cell.cellIndex - 1 };
+        };
+
+        table.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          const point = getCell(e.target);
+          if (!point) return;
+          this.sheetSelecting = true;
+          this.sheetCellSelection = { startRow: point.row, endRow: point.row, startCol: point.col, endCol: point.col };
+          this.paintSheetSelection();
+          e.preventDefault();
+        });
+
+        table.addEventListener('mouseover', (e) => {
+          if (!this.sheetSelecting) return;
+          const point = getCell(e.target);
+          if (!point || !this.sheetCellSelection) return;
+          this.sheetCellSelection.endRow = point.row;
+          this.sheetCellSelection.endCol = point.col;
+          this.paintSheetSelection();
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (!this.sheetSelecting) return;
+          this.sheetSelecting = false;
+          const sel = this.sheetCellSelection;
+          if (!sel || (sel.startRow === sel.endRow && sel.startCol === sel.endCol)) return;
+          const active = document.activeElement;
+          if (active && active.isContentEditable && table.contains(active)) active.blur();
+        });
+
+        table.addEventListener('click', (e) => {
+          const point = getCell(e.target);
+          if (!point) return;
+          const sel = this.sheetCellSelection;
+          if (sel && sel.startRow === sel.endRow && sel.startCol === sel.endCol) {
+            point.cell.focus();
+            const range = document.createRange();
+            range.selectNodeContents(point.cell);
+            range.collapse(false);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        });
+
+        table.addEventListener('keydown', (e) => {
+          if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'c') return;
+          const sel = this.sheetCellSelection;
+          if (!sel) return;
+          const minRow = Math.min(sel.startRow, sel.endRow);
+          const maxRow = Math.max(sel.startRow, sel.endRow);
+          const minCol = Math.min(sel.startCol, sel.endCol);
+          const maxCol = Math.max(sel.startCol, sel.endCol);
+          const rows = [];
+          for (let r = minRow; r <= maxRow; r++) {
+            const cells = [];
+            for (let c = minCol; c <= maxCol; c++) {
+              const cell = table.querySelector(`tbody tr:nth-child(${r + 1}) td:nth-child(${c + 2})`);
+              cells.push((cell?.innerText || '').replace(/[\t\r\n]+/g, ' ').trim());
+            }
+            rows.push(cells.join('\t'));
+          }
+          e.preventDefault();
+          const text = rows.join('\n');
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text).then(() => this.showFeedback('📋 已複製選取範圍，可貼到 Excel／Google 試算表。')).catch(() => this.copySelectionFallback(text));
+          } else {
+            this.copySelectionFallback(text);
+          }
+        });
+      }
+
+      paintSheetSelection() {
+        const table = document.getElementById('interactiveSheetTable');
+        if (!table) return;
+        table.querySelectorAll('td.cell-selected').forEach(cell => cell.classList.remove('cell-selected', 'cell-selection-edge-top', 'cell-selection-edge-bottom', 'cell-selection-edge-left', 'cell-selection-edge-right'));
+        const sel = this.sheetCellSelection;
+        if (!sel) return;
+        const minRow = Math.min(sel.startRow, sel.endRow);
+        const maxRow = Math.max(sel.startRow, sel.endRow);
+        const minCol = Math.min(sel.startCol, sel.endCol);
+        const maxCol = Math.max(sel.startCol, sel.endCol);
+        for (let r = minRow; r <= maxRow; r++) {
+          for (let c = minCol; c <= maxCol; c++) {
+            const cell = table.querySelector(`tbody tr:nth-child(${r + 1}) td:nth-child(${c + 2})`);
+            if (!cell) continue;
+            cell.classList.add('cell-selected');
+            if (r === minRow) cell.classList.add('cell-selection-edge-top');
+            if (r === maxRow) cell.classList.add('cell-selection-edge-bottom');
+            if (c === minCol) cell.classList.add('cell-selection-edge-left');
+            if (c === maxCol) cell.classList.add('cell-selection-edge-right');
+          }
+        }
+      }
+
+      copySelectionFallback(text) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try { document.execCommand('copy'); this.showFeedback('📋 已複製選取範圍，可貼到 Excel／Google 試算表。'); }
+        catch (e) { this.showFeedback('⚠️ 複製失敗，請使用瀏覽器允許的剪貼簿權限。', false); }
+        helper.remove();
+      }
+
+      initTablePasteListener() {
+        const table = document.getElementById('interactiveSheetTable');
+        if (!table || table._pasteBound) return;
+        table._pasteBound = true;
+
+        table.addEventListener('paste', (e) => {
+          const text = (e.clipboardData || window.clipboardData).getData('text');
+          if (!text || (!text.includes('\t') && !text.includes('\n'))) return;
+
+          e.preventDefault();
+          const rows = text.trim().split('\n');
+          let addedCount = 0;
+
+          rows.forEach((rowStr, i) => {
+            const cols = rowStr.split('\t').map(s => s.trim());
+            if (cols.length >= 2) {
+              if (i === 0 && (cols[0].toLowerCase().includes('id') || cols[0].includes('編號'))) return;
+              this.cloudWords.push({
+                id: cols[0] || ('W_' + (this.cloudWords.length + 1)),
+                grade: cols[1] || 'G1',
+                term: cols[2] || 'S1',
+                category: cols[3] || '一上',
+                en: cols[4] || cols[0],
+                pos: cols[5] || 'n.',
+                zh: cols[6] || '',
+                sentence: cols[7] || '',
+                sentenceZh: cols[8] || ''
+              });
+              addedCount++;
+            }
+          });
+
+          if (addedCount > 0) {
+            localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(this.cloudWords));
+            this.renderSheetTable();
+            this.render();
+            alert(`🎉 成功從剪貼簿貼上匯入 ${addedCount} 筆試算表資料！`);
+          }
+        });
+      }
+
+      async copyWordsForGoogleSheets() {
+        const words = this.getAllWords();
+        if (words.length === 0) {
+          alert('⚠️ 目前題庫中沒有單字可供複製！');
+          return;
+        }
+
+        const headers = ['A (id)', 'B (grade)', 'C (term)', 'D (category)', 'E (en)', 'F (pos)', 'G (zh)', 'H (sentence)', 'I (sentenceZh)'];
+        const rows = words.map(w => [
+          w.id || '', w.grade || 'G1', w.term || 'S1', w.category || '',
+          w.en || '', w.pos || 'n.', w.zh || '', w.sentence || '', w.sentenceZh || ''
+        ].map(val => String(val).replace(/[\t\r\n]/g, ' ')).join('\t'));
+
+        const tsvText = [headers.join('\t'), ...rows].join('\n');
+
+        try {
+          await navigator.clipboard.writeText(tsvText);
+          alert(`🎉 成功複製 ${words.length} 筆單字！\n請打開 Google 試算表，點選 A1 儲存格後按下「Ctrl + V」即可完美對齊貼上！`);
+        } catch (err) {
+          const textarea = document.createElement('textarea');
+          textarea.value = tsvText;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          alert(`🎉 成功複製 ${words.length} 筆單字！\n請至 Google 試算表 A1 按 Ctrl+V 貼上。`);
+        }
+      }
+
+      exportWordsToFile() {
+        const words = this.getAllWords();
+        if (words.length === 0) {
+          alert('⚠️ 目前題庫中沒有單字可供匯出！');
+          return;
+        }
+
+        const headers = ['A (id)', 'B (grade)', 'C (term)', 'D (category)', 'E (en)', 'F (pos)', 'G (zh)', 'H (sentence)', 'I (sentenceZh)'];
+        const rows = words.map(w => [
+          w.id || '', w.grade || 'G1', w.term || 'S1', w.category || '',
+          w.en || '', w.pos || 'n.', w.zh || '', w.sentence || '', w.sentenceZh || ''
+        ].map(val => String(val).replace(/[\t\r\n]/g, ' ')).join('\t'));
+
+        const content = [headers.join('\t'), ...rows].join('\r\n');
+        const blob = new Blob(['\uFEFF' + content], { type: 'text/tab-separated-values;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+        a.href = url;
+        a.download = `國小英文單字庫_${dateStr}.tsv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      downloadStandaloneHtml() {
+        const allWords = this.getAllWords();
+        if (allWords.length === 0) {
+          alert('⚠️ 目前題庫中沒有單字資料，請先從雲端同步或匯入題庫後再生成！');
+          return;
+        }
+
+        try {
+          const clonedDoc = document.documentElement.cloneNode(true);
+          clonedDoc.querySelector('#data-center-modal')?.classList.add('hidden');
+          clonedDoc.querySelector('#settings-modal')?.classList.add('hidden');
+
+          const safeJson = JSON.stringify(allWords).replace(/<\//g, '<\\/');
+          const scriptTags = clonedDoc.querySelectorAll('script[type="module"]');
+          scriptTags.forEach(s => {
+            if (s.textContent.includes('EMBEDDED_VOCAB_DATA_START')) {
+              s.textContent = s.textContent.replace(
+                /\/\* EMBEDDED_VOCAB_DATA_START \*\/[\s\S]*?\/\* EMBEDDED_VOCAB_DATA_END \*\//,
+                `/* EMBEDDED_VOCAB_DATA_START */\n    const EMBEDDED_VOCAB_DATA = ${safeJson};\n    /* EMBEDDED_VOCAB_DATA_END */`
+              );
+            }
+          });
+
+          const finalHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+          const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const now = new Date();
+          const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+          a.href = url;
+          a.download = `小學英文單字學習站_離線完整版_${allWords.length}字_${dateStr}.html`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          this.showFeedback(`🎉 已成功打包並下載離線獨立版 HTML（共內建 ${allWords.length} 筆單字，開啟即用免連網）！`);
+        } catch (err) {
+          console.error(err);
+          alert('❌ 生成離線 HTML 失敗：' + err.message);
+        }
+      }
+
+      openPasteSheetModal() {
+        const text = prompt('請直接在此貼上從 Google 試算表複製的欄位內容 (A~I 欄)：');
+        if (!text) return;
+        const rows = text.trim().split('\n');
+        let added = 0;
+        rows.forEach((r, idx) => {
+          const c = r.split('\t').map(s => s.trim());
+          if (c.length >= 2) {
+            if (idx === 0 && (c[0].toLowerCase().includes('id') || c[0].includes('編號'))) return;
+            this.cloudWords.push({
+              id: c[0] || ('W_' + (this.cloudWords.length + 1)),
+              grade: c[1] || 'G1',
+              term: c[2] || 'S1',
+              category: c[3] || '一上',
+              en: c[4] || c[0],
+              pos: c[5] || 'n.',
+              zh: c[6] || '',
+              sentence: c[7] || '',
+              sentenceZh: c[8] || ''
+            });
+            added++;
+          }
+        });
+        if (added > 0) {
+          localStorage.setItem('en_cloud_vocab_cache', JSON.stringify(this.cloudWords));
+          this.renderSheetTable();
+          this.render();
+          alert(`🎉 成功貼上加入 ${added} 筆單字！`);
+        }
+      }
+
+      showFeedback(msg, isSuccess = true) {
+        const box = document.getElementById('dataCenterMsg');
+        if (!box) return;
+        box.style.display = 'block';
+        box.style.background = isSuccess ? '#DCFCE7' : '#FEE2E2';
+        box.style.color = isSuccess ? '#166534' : '#991B1B';
+        box.textContent = msg;
+      }
+
+      getAllWords() {
+        const customFormatted = this.customWords.map(w => ({ ...w, grade: 'custom', term: 'all', category: '自編字庫' }));
+        return [...this.cloudWords, ...customFormatted];
+      }
+
+      initDeviceMode() {
+        const saved = localStorage.getItem('en_device_mode') || 'pc';
+        this.setDeviceMode(saved);
+      }
+
+      setDeviceMode(mode) {
+        this.deviceMode = mode;
+        const root = document.documentElement;
+        root.dataset.deviceMode = mode;
+        if (mode === 'mobile') root.style.setProperty('--site-max-width', '844px');
+        else if (mode === 'tablet') root.style.setProperty('--site-max-width', '1112px');
+        else root.style.setProperty('--site-max-width', '100%');
+
+        document.querySelectorAll('#deviceSwitcher .device-btn').forEach(btn => {
+          if ((btn.getAttribute('onclick') || '').includes(`'${mode}'`)) btn.classList.add('active');
+          else if (!btn.getAttribute('onclick').includes('toggleFullScreen')) btn.classList.remove('active');
+        });
+        localStorage.setItem('en_device_mode', mode);
+      }
+
+      toggleFullScreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else if (document.exitFullscreen) document.exitFullscreen();
+      }
+
+      initFullscreenListener() {
+        document.addEventListener('fullscreenchange', () => {
+          const btn = document.getElementById('btnFullscreen');
+          if (!btn) return;
+          if (document.fullscreenElement) { btn.classList.add('active'); btn.innerHTML = '🗗 退出全螢幕'; }
+          else { btn.classList.remove('active'); btn.innerHTML = '⛶ 全螢幕'; }
+        });
+      }
+
+      loadFontSettings() {
+        try {
+          const saved = localStorage.getItem('en_font_settings');
+          if (saved) this.fontSettings = { ...this.defaultFonts, ...JSON.parse(saved) };
+        } catch (e) {}
+        this.applyFontSettings();
+      }
+
+      applyFontSettings() {
+        const root = document.documentElement;
+        root.style.setProperty('--font-en-word', `${this.fontSettings.enWord}px`);
+        root.style.setProperty('--font-zh-word', `${this.fontSettings.zhWord}px`);
+        root.style.setProperty('--font-sentence-en', `${this.fontSettings.sentenceEn}px`);
+        root.style.setProperty('--font-sentence-zh', `${this.fontSettings.sentenceZh}px`);
+        this.syncFontInputs();
+      }
+
+      saveFontSettings() {
+        localStorage.setItem('en_font_settings', JSON.stringify(this.fontSettings));
+      }
+
+      syncFontInputs() {
+        const pairs = [{ key: 'enWord', id: 'font-en' }, { key: 'zhWord', id: 'font-zh' }, { key: 'sentenceEn', id: 'font-sent-en' }, { key: 'sentenceZh', id: 'font-sent-zh' }];
+        pairs.forEach(p => {
+          const num = document.getElementById(`num-${p.id}`);
+          const range = document.getElementById(`range-${p.id}`);
+          if (num) num.value = this.fontSettings[p.key];
+          if (range) range.value = this.fontSettings[p.key];
+        });
+      }
+
+      initFontEvents() {
+        const pairs = [{ key: 'enWord', id: 'font-en' }, { key: 'zhWord', id: 'font-zh' }, { key: 'sentenceEn', id: 'font-sent-en' }, { key: 'sentenceZh', id: 'font-sent-zh' }];
+        pairs.forEach(p => {
+          const num = document.getElementById(`num-${p.id}`);
+          const range = document.getElementById(`range-${p.id}`);
+          if (num && range) {
+            num.addEventListener('input', (e) => {
+              const val = parseInt(e.target.value) || this.defaultFonts[p.key];
+              range.value = val; this.fontSettings[p.key] = val; this.applyFontSettings(); this.saveFontSettings();
+            });
+            range.addEventListener('input', (e) => {
+              const val = parseInt(e.target.value) || this.defaultFonts[p.key];
+              num.value = val; this.fontSettings[p.key] = val; this.applyFontSettings(); this.saveFontSettings();
+            });
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const activeEl = document.activeElement;
+          const isEditing = activeEl && (
+            activeEl.tagName === 'INPUT' || 
+            activeEl.tagName === 'TEXTAREA' || 
+            activeEl.tagName === 'SELECT' || 
+            activeEl.isContentEditable
+          );
+          if (isEditing) return;
+
+          if (this.currentTab === 'overview') {
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              this.changeOverviewPage(-1);
+            } else if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              this.changeOverviewPage(1);
+            }
+          }
+        });
+      }
+
+      openSettingsModal() { document.getElementById('settings-modal')?.classList.remove('hidden'); }
+      closeSettingsModal() { document.getElementById('settings-modal')?.classList.add('hidden'); }
+      resetFontSettings() { this.fontSettings = { ...this.defaultFonts }; this.applyFontSettings(); this.saveFontSettings(); }
+
+      saveStorage() {
+        localStorage.setItem('en_error_words', JSON.stringify([...this.errorIds]));
+        localStorage.setItem('en_hard_words', JSON.stringify([...this.hardIds]));
+        localStorage.setItem('en_custom_words', JSON.stringify(this.customWords));
+        this.updateBadgeCounts();
+      }
+
+      updateBadgeCounts() {
+        const errEl = document.getElementById('errorBadgeCount');
+        if (errEl) errEl.textContent = this.errorIds.size;
+        const hardEl = document.getElementById('hardBadgeCount');
+        if (hardEl) hardEl.textContent = this.hardIds.size;
+        const custEl = document.getElementById('customCount');
+        if (custEl) custEl.textContent = this.customWords.length;
+        this.updateFilterCounts();
+      }
+
+      updateFilterCounts() {
+        const allWords = this.getAllWords();
+        const allCountSpan = document.getElementById('cnt-all');
+        if (allCountSpan) {
+          allCountSpan.textContent = `(${allWords.length})`;
+        }
+      }
+
+      getFilteredWords() {
+        let list = this.getAllWords();
+        if (this.currentGrade !== 'all' && this.currentGrade !== 'custom') {
+          list = list.filter(w => String(w.grade) === this.currentGrade);
+        }
+        if (this.currentTerm !== 'all' && this.currentGrade !== 'custom' && !this.currentGrade.includes('Cambridge')) {
+          list = list.filter(w => w.term === this.currentTerm || w.term === 'all');
+        }
+        if (this.filterErrorOnly) list = list.filter(w => this.errorIds.has(String(w.id)));
+        if (this.filterHardOnly) list = list.filter(w => this.hardIds.has(String(w.id)));
+        if (this.searchKeyword.trim()) {
+          const kw = this.searchKeyword.toLowerCase().trim();
+          list = list.filter(w => w.en.toLowerCase().includes(kw) || w.zh.includes(kw));
+        }
+        return list;
+      }
+
+      setGradeTerm(grade, term) {
+        this.overviewPage = 0;
+        this.currentGrade = grade;
+        this.currentTerm = term;
+        document.querySelectorAll('#gradeTermFilter .btn-chip').forEach(btn => {
+          btn.classList.toggle('active', (btn.getAttribute('onclick') || '').includes(`'${grade}', '${term}'`));
+        });
+        if (grade === 'custom') this.switchTab('custom');
+        else this.render();
+      }
+
+      handleSearch(val) { this.searchKeyword = val; this.render(); }
+      toggleShowEnglish(checked) { this.showEnglish = checked; this.render(); }
+
+      toggleFilter(type) {
+        if (type === 'error') {
+          this.filterErrorOnly = !this.filterErrorOnly;
+          document.getElementById('filterErrorBtn').classList.toggle('active-error', this.filterErrorOnly);
+        } else if (type === 'hard') {
+          this.filterHardOnly = !this.filterHardOnly;
+          document.getElementById('filterStarBtn').classList.toggle('active-star', this.filterHardOnly);
+        }
+        this.render();
+      }
+
+      toggleErrorMark(id, event) {
+        if (event) event.stopPropagation();
+        const strId = String(id);
+        if (this.errorIds.has(strId)) this.errorIds.delete(strId);
+        else this.errorIds.add(strId);
+        this.saveStorage();
+        this.render();
+      }
+
+      toggleHardMark(id, event) {
+        if (event) event.stopPropagation();
+        const strId = String(id);
+        if (this.hardIds.has(strId)) this.hardIds.delete(strId);
+        else this.hardIds.add(strId);
+        this.saveStorage();
+        this.render();
+      }
+
+      clearAllMarkers() {
+        this.errorIds.clear();
+        this.hardIds.clear();
+        this.saveStorage();
+        this.render();
+      }
+
+      jumpToWord() {
+        const input = document.getElementById('quickJumpInput');
+        if (!input) return;
+        const num = parseInt(input.value);
+        if (isNaN(num) || num < 1) return;
+
+        const words = this.getFilteredWords();
+        if (num > words.length) {
+          alert(`目前共有 ${words.length} 個單字，請輸入 1 ~ ${words.length} 之間的編號！`);
+          return;
+        }
+
+        const targetPage = Math.floor((num - 1) / 4);
+        if (this.currentTab !== 'overview') {
+          this.switchTab('overview');
+        }
+        this.overviewPage = targetPage;
+        this.renderOverview(words);
+
+        setTimeout(() => {
+          const targetEl = document.getElementById(`word-card-${num}`);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetEl.classList.add('jump-highlight-active');
+            setTimeout(() => targetEl.classList.remove('jump-highlight-active'), 1500);
+          }
+        }, 50);
+      }
+
+      switchTab(tabKey) {
+        this.currentTab = tabKey;
+        ['overview', 'worksheet', 'sentences', 'custom'].forEach(t => {
+          document.getElementById(`tab-${t}`)?.classList.toggle('active', t === tabKey);
+          const view = document.getElementById(`view-${t}`);
+          if (view) view.style.display = (t === tabKey) ? 'block' : 'none';
+        });
+        this.render();
+      }
+
+      speak(text) {
+        if (!text) return;
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = this.speechRate || 0.8;
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+
+      setSpeechRate(rate) {
+        this.speechRate = rate;
+        document.querySelectorAll('#speechRateGroup button').forEach(btn => {
+          const btnRate = parseFloat(btn.getAttribute('data-rate'));
+          if (btnRate === rate) {
+            btn.classList.remove('btn-outline');
+            btn.classList.add('btn-primary');
+          } else {
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-outline');
+          }
+        });
+      }
+
+      toggleSheetFormat() {
+        this.sheetBlankMode = !this.sheetBlankMode;
+        document.getElementById('btnSheetToggleEn').textContent = this.sheetBlankMode ? '👁️ 模式：填空測驗 (英文留白)' : '📖 模式：中英對照';
+        this.render();
+      }
+
+      toggleSentenceMode() {
+        this.sentenceWriteFull = !this.sentenceWriteFull;
+        document.getElementById('btnSentenceMode').textContent = this.sentenceWriteFull ? '🔀 切換模式：完整句子仿寫' : '🔀 切換模式：單字克漏字填空';
+        if (this.currentTab === 'sentences') this.render();
+      }
+
+      toggleSentenceAnswerMode() {
+        this.sentenceShowAnswer = !this.sentenceShowAnswer;
+        const btn = document.getElementById('btnSentenceMode');
+        if (btn) {
+          btn.textContent = this.sentenceShowAnswer 
+            ? '📖 模式：中英對照 (顯示完整解答)' 
+            : '👁️ 模式：中文提示填空 (隱藏英文解答)';
+        }
+        if (this.currentTab === 'sentences') this.render();
+      }
+
+      applySheetRange() {
+        const start = parseInt(document.getElementById('sheetRangeStart')?.value);
+        const end = parseInt(document.getElementById('sheetRangeEnd')?.value);
+        if (!isNaN(start) && !isNaN(end) && start > 0 && end >= start) {
+          this.sheetStartNum = start;
+          this.sheetEndNum = end;
+          if (this.currentTab === 'worksheet') this.render();
+        }
+      }
+
+      applySentenceRange() {
+        const start = parseInt(document.getElementById('sentenceRangeStart')?.value);
+        const end = parseInt(document.getElementById('sentenceRangeEnd')?.value);
+        if (!isNaN(start) && !isNaN(end) && start > 0 && end >= start) {
+          this.sentenceStartNum = start;
+          this.sentenceEndNum = end;
+          if (this.currentTab === 'sentences') this.render();
+        }
+      }
+
+      maskWordInSentence(sentence, word, isHidden) {
+        if (!sentence) return '';
+        const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return sentence.replace(new RegExp(`(\\b${escaped}\\b|${escaped})`, 'gi'), `<span class="sentence-blank-token ${isHidden ? 'hidden-word' : ''}" onclick="this.classList.toggle('hidden-word')">$1</span>`);
+      }
+
+      render() {
+        this.updateBadgeCounts();
+        const words = this.getFilteredWords();
+        if (this.currentTab === 'overview') this.renderOverview(words);
+        else if (this.currentTab === 'worksheet') this.renderWorksheet(words);
+        else if (this.currentTab === 'sentences') this.renderSentences(words);
+        else if (this.currentTab === 'custom') this.renderCustomList();
+      }
+
+      renderOverview(words) {
+        const container = document.getElementById('wordGrid');
+        const pageSize = 4;
+        const totalPages = Math.max(1, Math.ceil(words.length / pageSize));
+        this.overviewPage = Math.min(Math.max(0, this.overviewPage), totalPages - 1);
+        const pageStart = this.overviewPage * pageSize;
+        const pageWords = words.slice(pageStart, pageStart + pageSize);
+
+        const prevButton = document.getElementById('wordPagePrev');
+        const nextButton = document.getElementById('wordPageNext');
+        const status = document.getElementById('wordPageStatus');
+        if (prevButton) prevButton.disabled = this.overviewPage === 0;
+        if (nextButton) nextButton.disabled = this.overviewPage >= totalPages - 1;
+        if (status) {
+          const first = words.length ? pageStart + 1 : 0;
+          const last = Math.min(pageStart + pageSize, words.length);
+          status.textContent = words.length
+            ? `第 ${this.overviewPage + 1} / ${totalPages} 頁・顯示 ${first}–${last} / 共 ${words.length} 個單字`
+            : '';
+        }
+
+        if (words.length === 0) {
+          container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:#64748B;"><p>目前無單字資料，請透過雲端下載中心匯入題庫</p></div>`;
+          return;
+        }
+
+        container.innerHTML = pageWords.map((w, pageIndex) => {
+          const index = pageStart + pageIndex;
+          const isError = this.errorIds.has(String(w.id));
+          const isHard = this.hardIds.has(String(w.id));
+          const isHidden = !this.showEnglish;
+          const currentNumber = index + 1;
+
+          return `
+            <article class="word-card-overview ${isError ? 'is-error' : ''} ${isHard ? 'is-hard' : ''}" id="word-card-${currentNumber}">
+              <div class="card-top">
+                <span class="word-index">#${String(currentNumber).padStart(2, '0')}</span>
+                <div class="card-actions">
+                  ${w.sentence ? `<button type="button" class="btn-speak-sentence btn-sentence-top" onclick="app.speak('${w.sentence.replace(/'/g, "\\'")}')" title="聽例句" aria-label="聽例句">🔊 聽例句</button>` : ''}
+                  <button type="button" class="icon-btn btn-mark-text btn-error ${isError ? 'on' : ''}" onclick="app.toggleErrorMark('${w.id}', event)" title="錯字標記" aria-label="錯字標記">
+                    <span class="mark-symbol" aria-hidden="true">⚠</span><span>錯字標記</span>
+                  </button>
+                  <button type="button" class="icon-btn btn-mark-text btn-star ${isHard ? 'on' : ''}" onclick="app.toggleHardMark('${w.id}', event)" title="難字標記" aria-label="難字標記">
+                    <span class="mark-symbol" aria-hidden="true">☆</span><span>難字標記</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="word-english-box">
+                <div class="word-main-info">
+                  <span class="word-en ${isHidden ? 'hidden-word' : ''}" onclick="this.classList.toggle('hidden-word')">${w.en}</span>
+                  <span class="word-pos">${w.pos || 'n.'}</span>
+                  <span class="btn-speak" onclick="app.speak('${w.en}')">🔊</span>
+                  <span class="word-zh-inline">${w.zh}</span>
+                </div>
+              </div>
+
+              <div class="word-sentence-box">
+                <div class="sentence-en">${this.maskWordInSentence(w.sentence || '', w.en, isHidden)}</div>
+                <div class="sentence-zh">${w.sentenceZh || ''}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      changeOverviewPage(direction) {
+        const words = this.getFilteredWords();
+        const totalPages = Math.max(1, Math.ceil(words.length / 4));
+        const nextPage = this.overviewPage + direction;
+        if (nextPage < 0 || nextPage >= totalPages) return;
+        this.overviewPage = nextPage;
+        this.renderOverview(words);
+      }
+
+      renderWorksheet(words) {
+        const container = document.getElementById('worksheetGrid');
+        if (words.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:40px;">無練習卷資料</div>`;
+          return;
+        }
+
+        const sIdx = Math.max(0, (this.sheetStartNum || 1) - 1);
+        const eIdx = Math.min(words.length, this.sheetEndNum || words.length);
+        const targetWords = words.slice(sIdx, eIdx);
+        const pageSize = 60;
+        const totalPages = Math.ceil(targetWords.length / pageSize) || 1;
+        let pagesHtml = '';
+
+        for (let pIdx = 0; pIdx < totalPages; pIdx++) {
+          const pageSlice = targetWords.slice(pIdx * pageSize, (pIdx + 1) * pageSize);
+          const cardsHtml = pageSlice.map((w, localIdx) => {
+            const globalIndex = sIdx + (pIdx * pageSize) + localIdx + 1;
+            return `
+              <div class="word-card">
+                <div class="word-card-top-cell">
+                  <span class="cell-no">#${String(globalIndex).padStart(2, '0')}</span>
+                  <span>${w.zh}</span>
+                  <span class="cell-pos">${w.pos || ''}</span>
+                </div>
+                <div class="word-card-bottom-cell">
+                  ${this.sheetBlankMode ? '<div class="word-answer-blank"></div>' : `<span class="word-answer-text">${w.en}</span>`}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          pagesHtml += `
+            <div class="page">
+              <div>
+                <div class="page-header-meta">
+                  <span>班級：_______年_______班</span>
+                  <span>座號：_______</span>
+                  <span>姓名：_______________</span>
+                  <span>得分：_______</span>
+                  <span>[第 ${pIdx + 1} / ${totalPages} 頁]</span>
+                </div>
+                <div class="word-grid">${cardsHtml}</div>
+              </div>
+              <div class="page-footer">
+                <span>小學英文單字學習站 · Cloud Vocabulary Practice</span>
+                <span>A4標準字卡練習手冊</span>
+              </div>
+            </div>
+          `;
+        }
+        container.innerHTML = pagesHtml;
+      }
+
+      renderSentences(words) {
+        const container = document.getElementById('sentenceGrid');
+        if (words.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:40px; color:#64748B;">無造句練習題目</div>`;
+          return;
+        }
+
+        const sIdx = Math.max(0, (this.sentenceStartNum || 1) - 1);
+        const eIdx = Math.min(words.length, this.sentenceEndNum || words.length);
+        const targetWords = words.slice(sIdx, eIdx);
+
+        container.innerHTML = targetWords.map((w, localIdx) => {
+          const globalIndex = sIdx + localIdx + 1;
+          return `
+            <div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #CBD5E1; display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-weight:700; color:var(--primary);">第 ${globalIndex} 題：${w.zh} (${w.pos || 'n.'}) - 英文關鍵字：<b>${w.en}</b></div>
+                ${w.sentence ? `<button type="button" class="btn-speak-sentence" onclick="app.speak('${w.sentence.replace(/'/g, "\\'")}')">🔊 播放參考例句語音</button>` : ''}
+              </div>
+              <div style="font-weight:700; color:#1E293B; background:#F8FAFC; padding:8px; border-radius:4px;">【中文提示】：${w.sentenceZh || ''}</div>
+              ${this.sentenceShowAnswer && w.sentence ? `<div style="font-family:'Comic Neue',sans-serif; color:#047857; background:#ECFDF5; padding:8px; border-radius:4px; font-size:15px; font-weight:600;">【英文解答】：${w.sentence}</div>` : ''}
+              <div style="height:38px; border-bottom:1.5px solid #1E293B; margin-top:6px;"></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderCustomList() {
+        const container = document.getElementById('customWordGrid');
+        if (this.customWords.length === 0) {
+          container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:#64748B;">尚無自編單字</div>`;
+          return;
+        }
+        container.innerHTML = this.customWords.map((w, idx) => `
+          <article class="word-card-overview">
+            <div class="card-top"><span class="word-index">自編 #${idx + 1}</span><button onclick="app.deleteCustomWord('${w.id}')" style="color:red; background:none; border:none; cursor:pointer;">刪除</button></div>
+            <div class="word-english-box">
+              <span class="word-en">${w.en}</span>
+              <span class="word-pos">${w.pos}</span>
+              <span class="btn-speak" onclick="app.speak('${w.en}')">🔊</span>
+              <span class="word-zh-inline">${w.zh}</span>
+            </div>
+            <div class="word-sentence-box">
+              <div class="sentence-en">${w.sentence || ''}</div>
+              <div class="sentence-zh">${w.sentenceZh || ''}</div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      addCustomWord(e) {
+        e.preventDefault();
+        const en = document.getElementById('cEn').value.trim();
+        const pos = document.getElementById('cPos').value;
+        const zh = document.getElementById('cZh').value.trim();
+        const sentence = document.getElementById('cSent').value.trim();
+        if (!en || !zh) return;
+        this.customWords.unshift({ id: 'custom_' + Date.now(), en, pos, zh, sentence, sentenceZh: '自編例句練習' });
+        this.saveStorage();
+        document.getElementById('customWordForm').reset();
+        this.render();
+      }
+
+      deleteCustomWord(id) {
+        this.customWords = this.customWords.filter(w => w.id !== id);
+        this.saveStorage();
+        this.render();
+      }
+
+      clearCustomWords() {
+        this.customWords = [];
+        this.saveStorage();
+        this.render();
+      }
+    }
+
+    const app = new WordApp();
+    window.app = app;
+  </script>
+</body>
+</html>
